@@ -1,4 +1,5 @@
 ### What's new
 - Adjusted collection details.
-- Deprecations and improved efficiency.
+- Improved thread and code efficiency.
+- Added location information opt-out
 - Bug fixes.

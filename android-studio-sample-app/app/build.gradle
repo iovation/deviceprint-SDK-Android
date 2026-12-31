@@ -8,8 +8,8 @@ android {
         namespace "com.iovation.mobile.android.sample.sampleapp"
         minSdkVersion 24
         targetSdkVersion 33
-        versionCode 16
-        versionName "5.4.0"
+        versionCode 17
+        versionName "5.5.0"
     }
     buildTypes {
         release {
@@ -28,6 +28,6 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation files('libs/fraudforce-lib-release-5.4.0.aar')
+    implementation files('libs/fraudforce-lib-release-5.5.0.aar')
     implementation "org.jetbrains.kotlin:kotlin-stdlib:1.5.30"
 }
