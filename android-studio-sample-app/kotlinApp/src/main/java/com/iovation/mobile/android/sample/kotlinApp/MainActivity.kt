@@ -2,7 +2,11 @@ package com.iovation.mobile.android.sample.kotlinApp
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.iovation.mobile.android.FraudForceManager
 import com.iovation.mobile.android.sample.kotlinApp.databinding.ActivityMainBinding
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +19,10 @@ class MainActivity : AppCompatActivity() {
 
     private val uiScope = CoroutineScope(Dispatchers.IO)
 
+    companion object {
+        private const val TAG = "KotlinApp"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -22,6 +30,15 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // targetSdk 35+ enforces edge-to-edge, so pad the root by the system bar insets
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
+            val bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.updatePadding(top = bars.top, bottom = bars.bottom, left = bars.left, right = bars.right)
+            WindowInsetsCompat.CONSUMED
+        }
 
         binding.button.setOnClickListener{
             blackboxRequestHandler()
@@ -54,6 +71,8 @@ class MainActivity : AppCompatActivity() {
         binding.blackboxLabel.visibility = View.VISIBLE
 
         binding.blackboxResultLine.visibility = View.VISIBLE
+
+        Log.d(TAG, "Blackbox: $blackbox")
 
         binding.blackboxResult.text = blackbox
         binding.blackboxResult.visibility = View.VISIBLE
